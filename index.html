@@ -1,1 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamm76 | AI & Python Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Mohamm76, specializing in Artificial Intelligence, Python development, and in-depth technical research and analysis.">
+    <meta name="author" content="Mohamm76">
+    <meta name="robots" content="index, follow">
 
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mohamm76 | AI & Python Developer">
+    <meta property="og:description" content="Specializing in AI, Python, and technical research.">
+    <meta property="og:url" content="https://mohamm76.github.io/">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Favicon (Optional) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --surface-color: #161b22;
+            --border-color: #30363d;
+            --text-primary: #c9d1d9;
+            --text-secondary: #8b949e;
+            --accent-color: #58a6ff;
+            --accent-glow: rgba(88, 166, 255, 0.15);
+            --font-main: 'Outfit', sans-serif;
+            --font-code: 'Fira Code', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #79c0ff;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header / Hero */
+        header {
+            padding: 100px 0 60px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 0%, var(--accent-glow) 0%, transparent 70%);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #3fb950;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(63, 185, 80, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0); }
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff 0%, #8b949e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background-color: var(--surface-color);
+            color: var(--text-primary);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #4a90e2;
+            border-color: #4a90e2;
+            color: #ffffff;
+        }
+
+        .btn:hover {
+            border-color: var(--text-secondary);
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 24px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-color);
+        }
+
+        .skill-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .skill-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .skill-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .tech-tag {
+            font-family: var(--font-code);
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            background-color: #21262d;
+            border-radius: 4px;
+            color: var(--accent-color);
+        }
+
+        /* Code Block Style */
+        .code-block {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: var(--font-code);
+            font-size: 0.9rem;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            margin-top: 20px;
+        }
+
+        .code-block .keyword { color: #c586c0; }
+        .code-block .string { color: #ce9178; }
+        .code-block .comment { color: #6a9955; }
+        .code-block .function { color: #dcdcaa; }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header { padding: 60px 0 40px; }
+            .btn-group { flex-direction: column; }
+            .btn { width: 100%; justify-content: center; }
+            h2 { font-size: 1.5rem; }
+        }
+    </style>
+
+    <!-- Structured Data (JSON-LD) for SEO & AEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://mohamm76.github.io/#person",
+          "name": "Mohamm76",
+          "url": "https://mohamm76.github.io/",
+          "jobTitle": "AI & Python Developer",
+          "description": "Specializing in Artificial Intelligence, Python development, and in-depth technical research and analysis.",
+          "knowsAbout": ["Artificial Intelligence", "Python", "Machine Learning", "Data Analysis", "Technical Research"],
+          "sameAs": [
+            "https://github.com/Mohamm76"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://mohamm76.github.io/#website",
+          "url": "https://mohamm76.github.io/",
+          "name": "Mohamm76 Portfolio",
+          "publisher": {
+            "@id": "https://mohamm76.github.io/#person"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://mohamm76.github.io/#webpage",
+          "url": "https://mohamm76.github.io/",
+          "name": "Mohamm76 | AI & Python Developer Portfolio",
+          "isPartOf": {
+            "@id": "https://mohamm76.github.io/#website"
+          },
+          "about": {
+            "@id": "https://mohamm76.github.io/#person"
+          },
+          "description": "Portfolio of Mohamm76, specializing in Artificial Intelligence, Python development, and in-depth technical research and analysis."
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                Available for new opportunities
+            </div>
+            <h1>Mohamm76</h1>
+            <p class="subtitle">
+                AI & Python Developer with a passion for deep technical research, data analysis, and building intelligent solutions.
+            </p>
+            <div class="btn-group">
+                <a href="https://github.com/Mohamm76" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub Profile
+                </a>
+                <a href="#contact" class="btn">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section id="about">
+            <h2>About & Expertise</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 1.1rem;">
+                I combine strong technical programming skills with a researcher's mindset. My focus is on understanding complex systems, extracting actionable insights, and communicating technical concepts clearly.
+            </p>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🧠</div>
+                    <h3>Artificial Intelligence</h3>
+                    <p>Evaluating AI models, analyzing outputs, and understanding the mechanics of modern machine learning systems.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">LLMs</span>
+                        <span class="tech-tag">Model Evaluation</span>
+                        <span class="tech-tag">Prompt Engineering</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🐍</div>
+                    <h3>Python Development</h3>
+                    <p>Writing clean, efficient code for automation, data processing, and building backend tools.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">NumPy</span>
+                        <span class="tech-tag">Automation</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔍</div>
+                    <h3>Research & Analysis</h3>
+                    <p>Deep-diving into technical topics, reading academic papers, and synthesizing findings into clear, comprehensive reports.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Technical Writing</span>
+                        <span class="tech-tag">Data Analysis</span>
+                        <span class="tech-tag">Problem Solving</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="philosophy">
+            <h2>Technical Philosophy</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">
+                I believe in building solutions that are not only functional but also explainable. Here is a snippet of how I think about code structure and data handling:
+            </p>
+            <div class="code-block">
+<pre><span class="comment"># A simple representation of my approach to data analysis</span>
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+<span class="keyword">def</span> <span class="function">analyze_data</span>(dataset_path: <span class="keyword">str</span>):
+    <span class="comment"># 1. Load and inspect</span>
+    df = pd.read_csv(dataset_path)
+    
+    <span class="comment"># 2. Clean and process</span>
+    df.dropna(inplace=<span class="keyword">True</span>)
+    
+    <span class="comment"># 3. Extract insights</span>
+    insights = df.describe()
+    
+    <span class="keyword">return</span> insights</pre>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <p>Let's build something intelligent together.</p>
+            <p style="margin-top: 16px;">
+                <a href="https://github.com/Mohamm76" target="_blank" rel="noopener noreferrer">GitHub</a> &bull; 
+                <a href="mailto:your-email@example.com">Email</a>
+            </p>
+            <p style="margin-top: 24px; font-size: 0.8rem;">&copy; 2026 Mohamm76. Built for the AI era.</p>
+        </div>
+    </footer>
+
+</body>
+  </html>
